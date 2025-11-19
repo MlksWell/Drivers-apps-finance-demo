@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drivers Finance - Controle Apps de motoristas</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚗 Drivers Finance</h1>
+            <p>Controle seus ganhos e gastos nos Apps de motorista</p>
+        </header>
+
+        <main>
+            <!-- Formulário de Registro Diário -->
+            <section class="form-section">
+                <h2>📅 Registro Diário</h2>
+                
+                <form id="dailyForm" class="form">
+                    <div class="form-group">
+                        <label for="data">Data:</label>
+                        <input type="date" id="data" required>
+                        <small>Data atual automaticamente</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="ganhosBrutos">Ganhos Brutos (R$):</label>
+                        <input type="number" id="ganhosBrutos" step="0.01" min="0" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="km">KM Rodados:</label>
+                        <input type="number" id="km" step="1" min="0">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="litros">Litros Abastecidos:</label>
+                        <input type="number" id="litros" step="0.1" min="0">
+                        <small>Opcional - preencha se abasteceu</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="valorCombustivel">Valor do Combustível (R$):</label>
+                        <input type="number" id="valorCombustivel" step="0.01" min="0">
+                        <small>Opcional - preencha se abasteceu</small>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">
+                        💾 Salvar no Meu Controle
+                    </button>
+                </form>
+            </section>
+
+            <!-- Mensagem de Status -->
+            <div id="mensagem" class="mensagem"></div>
+            <!-- Dashboard de Métricas Mensais -->
+            <section class="dashboard-section">
+                <h3>📈 Dashboard Mensal</h3>
+                
+                <div class="filtros">
+                    <select id="selectMetrica">
+                        <option value="ganhosBrutos">💰 Ganhos Brutos</option>
+                        <option value="ganhosLiquidos">💸 Ganhos Líquidos</option>
+                        <option value="kmLitro">⛽ Média KM/Litro</option>
+                        <option value="reaisKm">🎯 R$/KM</option>
+                        <option value="precoLitro">🔢 Preço por Litro</option>
+                        <option value="gastosCombustivel">⛽ Gastos com Combustível</option>
+                        <option value="totalKm">🛣️ Total KM Rodados</option>
+                        <option value="diasTrabalhados">📅 Dias Trabalhados</option>
+                        <option value="diasAbastecimento">⛽ Dias com Abastecimento</option>
+                    </select>
+                    
+                    <select id="selectAno">
+                        <option value="">Carregando anos disponíveis...</option>
+                    </select>
+                    
+                    <button id="btnCarregarMetricas" class="btn btn-secondary">
+                        🔍 Carregar Métricas
+                    </button>
+                </div>
+
+                <div id="tabelaMetricas" class="tabela-metricas">
+                    <p>Selecione uma métrica e ano, depois clique em "Carregar Métricas"</p>
+                </div>
+            </section>
+
+            <!-- Histórico de Envios -->
+            <section class="historico-section">
+                <h3>🕐 Últimos Registros</h3>
+                <div id="historico" class="historico-list"></div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Drivers Finance - Seu controle financeiro inteligente</p>
+        </footer>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>
